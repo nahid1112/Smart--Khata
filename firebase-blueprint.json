@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "DeveloperConfig": {
+      "title": "DeveloperConfig",
+      "description": "Super Admin PIN and developer billing contact configuration for a SaaS owner",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "superAdminPin": { "type": "string" },
+        "devPhone": { "type": "string" },
+        "devPaymentInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "superAdminPin", "devPhone", "devPaymentInfo", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "A tenant business shop with subscription control and staff access settings",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "shopCode": { "type": "string" },
+        "shopName": { "type": "string" },
+        "businessType": { "type": "string", "enum": ["GROCERY", "PHARMACY", "NURSERY", "OTHER"] },
+        "ownerPhone": { "type": "string" },
+        "adminPin": { "type": "string" },
+        "staffPin": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "expiryEpochMs": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "devPhone": { "type": "string" },
+        "devPaymentInfo": { "type": "string" },
+        "connectedDevices": { "type": "array" },
+        "lastJoinPin": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "memberUids", "shopCode", "shopName", "businessType", "ownerPhone", "adminPin", "staffPin", "monthlyFee", "expiryEpochMs", "suspended", "devPhone", "devPaymentInfo", "connectedDevices", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "A shop customer with 1-to-4 digit ID and due ledger balance",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "customerCode": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "totalDue": { "type": "integer" },
+        "promiseDateEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "memberUids", "customerCode", "name", "phone", "address", "totalDue", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product in a shop catalog with selling price and purchase cost",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "unit": { "type": "string" },
+        "sellingPrice": { "type": "integer" },
+        "purchasePrice": { "type": "integer" },
+        "stockQty": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "memberUids", "name", "unit", "sellingPrice", "purchasePrice", "stockQty", "createdAt", "updatedAt"]
+    },
+    "Voucher": {
+      "title": "Voucher",
+      "description": "A customer purchase, credit, or payment voucher record",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "voucherNo": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerCode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "voucherType": { "type": "string", "enum": ["SALE", "PAYMENT", "OPENING_DUE"] },
+        "itemsSummary": { "type": "string" },
+        "items": { "type": "array" },
+        "previousDue": { "type": "integer" },
+        "purchaseTotal": { "type": "integer" },
+        "costTotal": { "type": "integer" },
+        "grandTotal": { "type": "integer" },
+        "paidAmount": { "type": "integer" },
+        "newDue": { "type": "integer" },
+        "dateEpochMs": { "type": "integer" },
+        "dayKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdByRole": { "type": "string", "enum": ["ADMIN", "STAFF"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "memberUids", "voucherNo", "customerId", "customerCode", "customerName", "customerPhone", "voucherType", "itemsSummary", "items", "previousDue", "purchaseTotal", "costTotal", "grandTotal", "paidAmount", "newDue", "dateEpochMs", "dayKey", "monthKey", "createdByName", "createdByRole", "note", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A daily shop expense entry",
+      "type": "object",
+      "properties": {
+        "shopId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "integer" },
+        "dateEpochMs": { "type": "integer" },
+        "dayKey": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdByRole": { "type": "string", "enum": ["ADMIN", "STAFF"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopId", "ownerUid", "memberUids", "title", "category", "amount", "dateEpochMs", "dayKey", "monthKey", "createdByName", "createdByRole", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/developer_configs/{userId}": {
+      "schema": { "$ref": "#/entities/DeveloperConfig" },
+      "description": "Per-developer Super Admin PIN and payment info"
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Multi-tenant client shops managed by reseller and accessed by shop devices"
+    },
+    "/shops/{shopId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Shop customers and due balances"
+    },
+    "/shops/{shopId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Shop product catalog"
+    },
+    "/shops/{shopId}/vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/Voucher" },
+      "description": "Shop sales, credit, and payment vouchers"
+    },
+    "/shops/{shopId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Shop daily expense entries"
+    }
+  }
+}

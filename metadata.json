@@ -1,0 +1,6 @@
+{
+  "name": "ব্যবসার খাতা",
+  "description": "মাল্টি-টেন্যান্ট ক্লাউড-সিঙ্কড ব্যবসার হিসাব, কাস্টমার বাকি ও স্টাফ ম্যানেজমেন্ট অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
